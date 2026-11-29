@@ -1,0 +1,52 @@
+name: Project checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Новый push отменяет ещё не завершённый прогон по предыдущему коммиту той же ветки
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Три независимые проверки. labgrader определяет время прохождения контрольной
+# точки по времени завершения соответствующей джобы, поэтому имена джоб
+# (Registration, Checkpoint 2, Final) менять нельзя.
+jobs:
+  registration:
+    name: Registration
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && 'self-hosted' || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check TEAM.md
+        run: python .github/scripts/check_project.py registration
+
+  checkpoint2:
+    name: Checkpoint 2
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && 'self-hosted' || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check EDA notebook and baseline
+        run: python .github/scripts/check_project.py checkpoint2
+
+  final:
+    name: Final
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && 'self-hosted' || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pypdf
+        run: python -m pip install --quiet pypdf==5.1.0
+      - name: Check README, report and presentation
+        run: python .github/scripts/check_project.py final
