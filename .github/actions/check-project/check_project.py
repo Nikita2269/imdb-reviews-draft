@@ -1,6 +1,7 @@
 """Проверка формата сдачи финального проекта.
 
-Запуск: python .github/scripts/check_project.py {registration|checkpoint2|final}
+Запуск из корня репозитория:
+    python .github/actions/check-project/check_project.py {registration|checkpoint2|final}
 
 Этапы накопительные: checkpoint2 включает registration, final включает checkpoint2.
 Скрипт проверяет только наличие и формат файлов; содержание оценивает куратор.
@@ -12,7 +13,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+# Корень репозитория: в GitHub Actions — GITHUB_WORKSPACE, при локальном запуске — текущая папка
+ROOT = Path(os.environ.get("GITHUB_WORKSPACE") or Path.cwd()).resolve()
 PLACEHOLDER = "ЗАПОЛНИТЕ"
 
 # Фамилии преподавателей-практиков курса (столбец «Преподаватель-практик» и поле «Куратор»)

@@ -23,7 +23,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check TEAM.md
-        run: python .github/scripts/check_project.py registration
+        uses: ./.github/actions/check-project
+        with:
+          stage: registration
 
   checkpoint2:
     name: Checkpoint 2
@@ -35,7 +37,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check EDA notebook and baseline
-        run: python .github/scripts/check_project.py checkpoint2
+        uses: ./.github/actions/check-project
+        with:
+          stage: checkpoint2
 
   final:
     name: Final
@@ -46,7 +50,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install pypdf
-        run: python -m pip install --quiet pypdf==5.1.0
       - name: Check README, report and presentation
-        run: python .github/scripts/check_project.py final
+        uses: ./.github/actions/check-project
+        with:
+          stage: final
