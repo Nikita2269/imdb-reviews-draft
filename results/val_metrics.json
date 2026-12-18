@@ -1,0 +1,67 @@
+{
+  "ablation": [
+    {
+      "variant": "TF-IDF 1-граммы, 30k",
+      "val_f1_macro": 0.8975280584367343
+    },
+    {
+      "variant": "TF-IDF 1-2 граммы, 50k, sublinear",
+      "val_f1_macro": 0.905183715553588
+    },
+    {
+      "variant": "TF-IDF 1-2 граммы + статистики текста",
+      "val_f1_macro": 0.9037753128984964
+    }
+  ],
+  "validation_results": [
+    {
+      "model": "Dummy majority",
+      "f1_macro": 0.3342285484087552,
+      "accuracy": 0.5020169423154498
+    },
+    {
+      "model": "LogReg C=5.0",
+      "f1_macro": 0.9114489376799322,
+      "accuracy": 0.9114562323517548,
+      "roc_auc": 0.9717053943792542
+    },
+    {
+      "model": "LinearSVC C=0.25",
+      "f1_macro": 0.9130598514053995,
+      "accuracy": 0.9130697862041146,
+      "roc_auc": 0.9719118922774179
+    },
+    {
+      "model": "MultinomialNB alpha=0.5",
+      "f1_macro": 0.8868438971171462,
+      "accuracy": 0.8868495361032674,
+      "roc_auc": 0.9531881143780304
+    },
+    {
+      "model": "RandomForest SVD",
+      "f1_macro": 0.8393807190508075,
+      "accuracy": 0.8394513916901977,
+      "roc_auc": 0.917974446007146,
+      "fit_sec": 25.02
+    },
+    {
+      "model": "CatBoost SVD",
+      "f1_macro": 0.8684785822870178,
+      "accuracy": 0.8684953610326744,
+      "roc_auc": 0.9441912173791495,
+      "fit_sec": 16.48
+    },
+    {
+      "model": "Voting hard",
+      "f1_macro": 0.9146743117330725,
+      "accuracy": 0.9146833400564743,
+      "fit_sec": 2.41
+    }
+  ],
+  "best_params": {
+    "logreg_c": 5.0,
+    "svc_c": 0.25,
+    "nb_alpha": 0.5,
+    "svd_dim": 150
+  }
+}
